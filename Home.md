@@ -8,12 +8,27 @@ Other database wrappers will be available shortly. They will all use the StORM b
 
 StORM is built on top of [Perfect](https://github.com/PerfectlySoft/Perfect) - the most mature of the Server Side Swift platforms.
 
+### Including in your project
+
+When including the following line in your project's Package.swift dependancies, you will have access to all nested dependancies including the Perfect PostgreSQL connector.
+
+``` swift
+.Package(url: "https://github.com/SwiftORM/Postgres-Storm.git", majorVersion: 0, minor: 0)
+```
+
+Remember after you change your `Package.swift` file, you need to regenerate your Xcode Project file using:
+
+```
+swift package generate-xcodeproj 
+```
+
 ### What does it do?
 
 * Abstracts the database layer from your code.
 * Provides a way of adding save, delete, find to your Swift classes
 * Gives you access to more powerful select, insert, update, delete, and raw SQL querying.
 * Maps result sets to your classes
+* Gives you access to JSON, JSONB, and XML datatypes in PostgreSQL
 
 
 ### What does it not do?
