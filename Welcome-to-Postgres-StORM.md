@@ -6,6 +6,8 @@ It aims to be easy to use, but flexible. Drawing on previous experiences, whethe
 
 Other database wrappers will be available shortly. They will all use the StORM base, and provide as much consistency between datasources as possible.
 
+StORM is built on top of [Perfect](https://github.com/PerfectlySoft/Perfect) - the most mature of the Server Side Swift platforms.
+
 ### What does it do?
 
 * Abstracts the database layer from your code.
