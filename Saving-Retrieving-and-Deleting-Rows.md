@@ -9,9 +9,9 @@ The act of creating and saving a record is remarkably similar: The `save` method
 To create a new row:
 
 ``` swift
-let obj = User(connect)
-obj.firstname = "Joe"
-obj.lastname = "Smith"
+let obj 		= User(connect)
+obj.firstname 	= "Joe"
+obj.lastname 	= "Smith"
 
 try obj.save {
 	id in obj.id = id as! Int
@@ -26,6 +26,23 @@ try obj.save()
 ```
 
 Because the `.id` property was set, an update is performed.
+
+### Creating a new record that already has the Primary Key set
+
+There are some situations where the you will wish to set the primary key, and the `.save` method above will not work in this case. 
+
+Here, you will need to invoke the `.create()` method instead.
+
+This forces an insert instead, using your value for the primary key.
+
+``` swift
+let obj 		= User(connect)
+obj.id			= 10001
+obj.firstname	= "Mister"
+obj.lastname	= "PotatoHead"
+obj.email		= "potato@example.com"
+try obj.create()
+```
 
 ### Capturing Errors
 
@@ -60,8 +77,8 @@ print("User's name: \(obj.firstname) \(obj.lastname)")
 The user id can also be set before the `.get` is performed:
 
 ``` swift
-let obj = User(connect)
-obj.id = 2
+let obj 	= User(connect)
+obj.id 		= 2
 try obj.get()
 print("User's name: \(obj.firstname) \(obj.lastname)")
 ```
